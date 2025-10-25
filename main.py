@@ -118,7 +118,7 @@ class ANN:
         return (activation_before_relu > 0).astype(float)
 
     def fit_sample(self, input_data: np.ndarray, target: np.ndarray):
-        priedicton, prediction_before_relu = self.predict(input_data)
+        prediction, prediction_before_relu = self.predict(input_data)
         cfg_wrt_output_neurons = self.get_cfg_wrt_output_neurons(prediction[-1], target)
 
         neurons_gradients = [cfg_wrt_output_neurons]
